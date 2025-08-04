@@ -1,0 +1,52 @@
+# Example terraform.tfvars file for Schedule Update Maintenance Configuration
+# Copy this file to terraform.tfvars and update the values
+# This example shows how to update an existing maintenance configuration
+
+# Required: Your Azure subscription ID
+subscription_id = "your-subscription-id-here"
+
+# Optional: Override default values
+resource_group_name    = "maintenance-update-rg"
+maintenance_config_name = "updated-prod-maintenance"
+location              = "Central US"
+
+# Scope configuration
+maintenance_scope_type = "Subscription"
+# If using ResourceGroup scope, uncomment and update:
+# maintenance_scope_type = "ResourceGroup"
+# maintenance_scope_ids = [
+#   "/subscriptions/your-subscription-id/resourceGroups/prod-rg/providers/Microsoft.Compute/virtualMachines/vm1",
+#   "/subscriptions/your-subscription-id/resourceGroups/prod-rg/providers/Microsoft.Compute/virtualMachines/vm2"
+# ]
+
+# Updated maintenance window configuration
+# Original: window_start_time_utc = "2023-01-01T02:00:00Z", window_duration_in_hours = 4
+# Updated:  window_start_time_utc = "2023-01-01T04:00:00Z", window_duration_in_hours = 6
+window_start_time_utc    = "2023-01-01T04:00:00Z"  # Changed from 2 AM to 4 AM UTC
+window_duration_in_hours = 6                        # Changed from 4 to 6 hours
+time_zone               = "UTC"
+
+# Updated recurrence configuration
+# Original: recurrence_type = "Weekly", recurrence_days = ["Sunday"]
+# Updated:  recurrence_type = "Daily", recurrence_days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+recurrence_type = "Daily"  # Changed from Weekly to Daily
+recurrence_days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]  # Changed from Sunday to weekdays
+
+# Updated update configuration
+# Original: linux_classifications_to_include = ["Critical", "Security"]
+# Updated:  linux_classifications_to_include = ["Security"]
+reboot_setting = "IfRequired"
+linux_classifications_to_include = ["Security"]  # Changed from ["Critical", "Security"] to ["Security"] only
+windows_classifications_to_include = ["Security"]  # Changed from ["Critical", "Security"] to ["Security"] only
+
+# Visibility
+visibility = "Custom"
+
+# Tags
+tags = {
+  Environment = "Production"
+  Purpose     = "Maintenance"
+  Example     = "Schedule-update"
+  Updated     = "true"
+  Owner       = "DevOps Team"
+} 

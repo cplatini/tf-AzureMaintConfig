@@ -1,0 +1,46 @@
+# Example terraform.tfvars file for Resource Group-specific Maintenance Configuration
+# Copy this file to terraform.tfvars and update the values
+
+# Required: Your Azure subscription ID
+subscription_id = "your-subscription-id-here"
+
+# Optional: Override default values
+resource_group_name    = "maintenance-vm-rg"
+maintenance_config_name = "dev-vm-maintenance"
+location              = "West US 2"
+
+# VM Configuration
+vm_count = 2
+use_existing_vms = false
+# If using existing VMs, uncomment and update the following:
+# use_existing_vms = true
+# existing_vm_ids = [
+#   "/subscriptions/your-subscription-id/resourceGroups/dev-rg/providers/Microsoft.Compute/virtualMachines/vm1",
+#   "/subscriptions/your-subscription-id/resourceGroups/dev-rg/providers/Microsoft.Compute/virtualMachines/vm2"
+# ]
+
+# SSH public key for VM access (required if creating new VMs)
+ssh_public_key = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC..."
+
+# Maintenance window configuration
+window_start_time_utc    = "2023-01-01T22:00:00Z"  # Every Saturday at 10 PM UTC
+window_duration_in_hours = 6
+time_zone               = "UTC"
+recurrence_type         = "Weekly"
+recurrence_days         = ["Saturday"]
+
+# Update configuration
+reboot_setting = "IfRequired"
+linux_classifications_to_include = ["Critical", "Security", "Other"]
+windows_classifications_to_include = ["Critical", "Security", "Definition"]
+
+# Visibility
+visibility = "Custom"
+
+# Tags
+tags = {
+  Environment = "Development"
+  Purpose     = "Maintenance"
+  Example     = "Resource-group-specific"
+  Owner       = "DevOps Team"
+} 
